@@ -1,15 +1,23 @@
 import type { ReactNode } from "react";
 
-type Props = { id: string; title?: string; children: ReactNode };
+type Props = {
+  id: string;
+  title: string;
+  raised?: boolean;
+  children: ReactNode;
+};
 
-export default function Section({ id, title, children }: Props) {
+// A full-width band. `raised` bands use the lighter background, so bands alternate down the page.
+export default function Section({ id, title, raised, children }: Props) {
   return (
     <section
       id={id}
-      className="mx-auto w-full max-w-3xl scroll-mt-16 px-4 py-12 md:px-6 md:py-16"
+      className={`px-5 py-28 md:px-8 lg:py-36 ${raised ? "bg-surface" : ""}`}
     >
-      {title && <h2 className="mb-8 text-2xl font-bold md:text-3xl">{title}</h2>}
-      {children}
+      <div className="mx-auto max-w-6xl">
+        <h2 className="rise-on-scroll text-headline font-semibold">{title}</h2>
+        <div className="mt-10 lg:mt-14">{children}</div>
+      </div>
     </section>
   );
 }

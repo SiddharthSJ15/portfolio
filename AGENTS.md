@@ -18,7 +18,7 @@ See [PROJECT.md](PROJECT.md) for goals, scope, decisions, the folder structure a
 
 - Next.js 16.4 (App Router, Turbopack), React 19, TypeScript (strict)
 - Tailwind CSS v4, configured in CSS (`app/globals.css` imports Tailwind and `app/tokens.css`, which holds `@theme inline`). There is no `tailwind.config` file.
-- Fonts: Geist and Geist Mono via `next/font/google`, exposed as `--font-geist-sans` and `--font-geist-mono`
+- Font: the system font on Apple devices, and Inter via `next/font/google` elsewhere, exposed as `--font-inter`
 - ESLint 9 flat config (`eslint.config.mjs`) with `eslint-config-next` (core-web-vitals and typescript)
 - Package manager: npm (`package-lock.json`)
 
@@ -54,13 +54,13 @@ There is no test runner configured. Verify changes with `npm run lint` and `npm 
 - Routes are App Router only. Components are Server Components by default; add `"use client"` only where interactivity requires it.
 - Use the global `PageProps<"/route">` and `LayoutProps<"/route">` type helpers (see `app/layout.tsx`) instead of hand-written props types.
 - Use `next/image` for images and `next/font` for fonts.
-- Style with Tailwind utility classes. Define theme tokens in `app/tokens.css` under `@theme inline`. Light and dark values live together in each token (`light-dark()`), chosen by the system setting or the `data-theme` attribute set by the header toggle.
+- Style with Tailwind utility classes. Define theme tokens in `app/tokens.css` under `@theme inline`. Light and dark values live together in each token (`light-dark()`), dark by default and light when the header toggle sets `data-theme`.
 - Prefer the `@/` alias over deep relative imports.
 - Keep `AGENTS.md` and `CLAUDE.md` consistent. Edit shared guidance here, not in `CLAUDE.md`.
 
 # Project conventions
 
-Last updated: 2026-11-15
+Last updated: 2026-12-25
 
 Read `DESIGN.md` before touching styles. Read `PROJECT.md` before starting a task. It defines the scope, decisions and folder structure. If a task conflicts with it or is out of scope, ask first.
 

@@ -10,21 +10,18 @@ function escapeHtml(value: string) {
     .replaceAll("'", "&#39;");
 }
 
-const accents = ["#ff8a1f", "#8ab4ff", "#7ee2b8", "#ff9ec7", "#ffd84d"];
-
 // Email clients ignore stylesheets and CSS variables, so the colors are written inline.
 function renderHtml(name: string, email: string, message: string) {
-  const accent = accents[Math.floor(Math.random() * accents.length)];
-  return `<div style="background:#f2f5fc;padding:24px;font-family:Arial,Helvetica,sans-serif;color:#0e1630">
-  <div style="max-width:560px;margin:0 auto;background:#ffffff;border:2px solid #0e1630;box-shadow:4px 4px 0 0 #0e1630">
-    <div style="background:${accent};padding:16px 20px;font-size:18px;font-weight:bold;color:#0e1630">New portfolio message</div>
+  return `<div style="background:#f5f5f7;padding:24px;font-family:Arial,Helvetica,sans-serif;color:#1d1d1f">
+  <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #d2d2d7;border-radius:8px">
+    <div style="padding:20px 20px 0;font-size:18px;font-weight:bold">New portfolio message</div>
     <div style="padding:20px">
-      <p style="margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#5a6488">From</p>
+      <p style="margin:0 0 4px;font-size:14px;color:#6e6e73">From</p>
       <p style="margin:0 0 16px;font-size:16px;font-weight:bold">${escapeHtml(name)}</p>
-      <p style="margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#5a6488">Email</p>
-      <p style="margin:0 0 16px;font-size:16px"><a href="mailto:${escapeHtml(email)}" style="color:#0e1630">${escapeHtml(email)}</a></p>
-      <p style="margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#5a6488">Message</p>
-      <div style="margin:0;padding:12px 14px;background:#f2f5fc;border-left:4px solid ${accent};font-size:16px;line-height:1.5;white-space:pre-wrap">${escapeHtml(message)}</div>
+      <p style="margin:0 0 4px;font-size:14px;color:#6e6e73">Email</p>
+      <p style="margin:0 0 16px;font-size:16px"><a href="mailto:${escapeHtml(email)}" style="color:#1d1d1f">${escapeHtml(email)}</a></p>
+      <p style="margin:0 0 4px;font-size:14px;color:#6e6e73">Message</p>
+      <div style="margin:0;padding:12px 14px;background:#f5f5f7;border-radius:6px;font-size:16px;line-height:1.5;white-space:pre-wrap">${escapeHtml(message)}</div>
     </div>  </div>
 </div>`;
 }

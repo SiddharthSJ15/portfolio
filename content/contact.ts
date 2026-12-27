@@ -1,6 +1,5 @@
 type ContactContent = {
   note: string;
-  emailLabel: string;
   form: {
     name: string;
     email: string;
@@ -17,7 +16,6 @@ export const contactLimits = { name: 100, email: 254, message: 5000 };
 
 export const contact: ContactContent = {
   note: "Open to new roles and projects. Send a message or email me directly.",
-  emailLabel: "Email",
   form: {
     name: "Name",
     email: "Email",

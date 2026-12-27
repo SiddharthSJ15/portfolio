@@ -8,7 +8,7 @@ export default function TextLink({ href, external, children }: Props) {
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
-      className="text-ink underline"
+      className="text-link underline-offset-4 hover:underline"
     >
       {children}
     </a>

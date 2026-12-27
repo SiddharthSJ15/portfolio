@@ -1,45 +1,60 @@
-type Role = { title: string; start: string; end: string; points: string[] };
+type Job = {
+  role: string;
+  company: string;
+  period: string;
+  points: string[];
+  tools: string[];
+};
 
-type Job = { company: string; roles: Role[] }; // one company can have 2 roles
+type Degree = { name: string; school: string; period: string };
 
-export const experience: Job[] = [
+// Newest first. *Phrases between asterisks* stand out from the rest of the text.
+export const jobs: Job[] = [
   {
-    company: "Ascimov Technologies Pvt Ltd",
-    roles: [
-      {
-        title: "Software Engineer",
-        start: "Apr 2026",
-        end: "Present",
-        points: [
-          "Build and maintain intbox, a cross-platform AI app for iOS, Android, macOS and Windows using Flutter and Supabase",
-          "Improved the architecture of the AI extraction feature across the app and backend, making it more reliable across devices",
-          "Delivered new features and reusable UI components for mobile and desktop",
-          "Working on offline and online AI evals to test and improve the quality of the product's AI features",
-        ],
-      },
-      {
-        title: "Flutter Intern",
-        start: "Nov 2025",
-        end: "Mar 2026",
-        points: [
-          "Built the messaging interface and AI chat features",
-          "Developed login, settings and responsive layouts using Bloc/Cubit",
-        ],
-      },
+    role: "Software Engineer",
+    company: "Ascimov Technologies (Intbox AI)",
+    period: "April 2026 – now",
+    points: [
+      "Built *offline-first AI chat* that saves on the device and syncs across devices through Supabase.",
+      "Work on *AI agents and their harness*, including multi-agent workflows, scheduled tasks, permission controls and an MCP client for outside tools.",
+      "Built *Collections*, custom tables with filters, inline editing, file uploads and exports, which AI can fill from conversations.",
+      "Wrote *Flutter and pgTAP tests*, and an evaluation pipeline with conversation-to-SQL benchmarks.",
     ],
+    tools: ["Flutter", "Supabase", "Drift (SQLite)", "MCP", "pgTAP"],
   },
   {
-    company: "Portfolix.Tech",
-    roles: [
-      {
-        title: "Flutter Intern",
-        start: "Jan 2025",
-        end: "Jul 2025",
-        points: [
-          "Built admin and user-facing screens for a Learning Management System using Flutter for Web",
-          "Managed application state with Provider and integrated REST APIs between frontend and backend",
-        ],
-      },
+    role: "Flutter Intern",
+    company: "Ascimov Technologies (Intbox AI)",
+    period: "November 2025 – March 2026",
+    points: [
+      "Built *responsive chat layouts* for phone and desktop, with multi-select and bulk actions.",
+      "Built an *AI writing helper* that proofreads, rephrases and changes the tone of messages.",
+      "Built the flow that turns *chat messages into inventory records*, and wrote Supabase database functions.",
     ],
+    tools: ["Flutter", "Bloc/Cubit", "Supabase"],
+  },
+  {
+    role: "Flutter Intern",
+    company: "Portfolix.Tech",
+    period: "January 2025 – July 2025",
+    points: [
+      "Built and maintained the *admin and student screens* of a learning platform in Flutter for web.",
+      "Managed state with *Provider* and connected the screens to *REST APIs*.",
+    ],
+    tools: ["Flutter", "Provider", "REST APIs"],
+  },
+];
+
+export const degrees: Degree[] = [
+  {
+    name: "Master of Computer Applications (MCA)",
+    school:
+      "St. Joseph’s College, Palai (APJ Abdul Kalam Technological University)",
+    period: "2022 – 2024",
+  },
+  {
+    name: "Bachelor of Computer Applications (BCA)",
+    school: "BVM Holy Cross College (Mahatma Gandhi University)",
+    period: "2018 – 2021",
   },
 ];

@@ -15,7 +15,7 @@ export default function MobileMenu() {
       }}
     >
       <Button
-        variant="surface"
+        variant="quiet"
         type="button"
         aria-expanded={open}
         aria-controls="mobile-menu"
@@ -26,14 +26,14 @@ export default function MobileMenu() {
       {open && (
         <ul
           id="mobile-menu"
-          className="absolute inset-x-0 top-full border-b-2 border-line bg-surface"
+          className="absolute inset-x-0 top-full mt-2 rounded-2xl bg-surface p-2 transition motion-reduce:transition-none starting:-translate-y-1 starting:opacity-0"
         >
           {navSections.map((section) => (
             <li key={section.id}>
               <a
                 href={`#${section.id}`}
                 onClick={() => setOpen(false)}
-                className="block px-4 py-3 text-ink underline"
+                className="block px-4 py-3 text-xl font-semibold"
               >
                 {section.title}
               </a>
