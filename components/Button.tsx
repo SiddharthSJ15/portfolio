@@ -1,10 +1,10 @@
 import type { ComponentProps } from "react";
 
-const base = "border-2 border-line font-bold shadow-hard";
-
 export const buttonVariants = {
-  accent: `${base} bg-accent px-5 py-3 text-on-accent`,
-  surface: `${base} bg-surface px-3 py-1 text-ink`,
+  accent:
+    "rounded-full bg-accent px-5 py-2 text-on-accent transition-colors hover:bg-accent-hover",
+  quiet:
+    "rounded-full border border-line px-3 py-1 text-ink transition-colors hover:border-muted",
 };
 
 type Props = ComponentProps<"button"> & {

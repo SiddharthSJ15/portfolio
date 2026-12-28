@@ -12,17 +12,15 @@ export default function ThemeToggle() {
 
   function toggle() {
     const root = document.documentElement;
-    const current =
-      root.getAttribute("data-theme") ??
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    const next = current === "dark" ? "light" : "dark";
+    const next =
+      root.getAttribute("data-theme") === "light" ? "dark" : "light";
     root.setAttribute("data-theme", next);
     localStorage.setItem("theme", next);
   }
 
   return (
     <Button
-      variant="surface"
+      variant="quiet"
       type="button"
       onClick={toggle}
       aria-label={ui.themeToggle}

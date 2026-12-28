@@ -1,4 +1,5 @@
-const control = "border-2 border-line bg-page px-3 py-2 font-normal text-ink";
+const control =
+  "peer block w-full rounded-xl border border-line bg-surface px-4 pt-7 pb-2 hover:border-muted focus:outline-2 focus:outline-accent";
 
 type Props = {
   label: string;
@@ -9,6 +10,7 @@ type Props = {
   multiline?: boolean;
 };
 
+// The label sits inside the empty field and moves to its top when the field is in use.
 export default function Field({
   label,
   name,
@@ -18,14 +20,14 @@ export default function Field({
   multiline,
 }: Props) {
   return (
-    <label className="flex flex-col gap-1 font-bold">
-      {label}
+    <label className="relative block">
       {multiline ? (
         <textarea
           name={name}
-          rows={5}
+          rows={6}
           required
           maxLength={maxLength}
+          placeholder=" "
           className={control}
         />
       ) : (
@@ -35,9 +37,13 @@ export default function Field({
           autoComplete={autoComplete}
           required
           maxLength={maxLength}
+          placeholder=" "
           className={control}
         />
       )}
+      <span className="pointer-events-none absolute inset-x-4 top-px bg-surface pt-1.5 text-sm text-muted transition-all peer-placeholder-shown:pt-4 peer-placeholder-shown:text-base peer-focus:pt-1.5 peer-focus:text-sm motion-reduce:transition-none">
+        {label}
+      </span>
     </label>
   );
 }

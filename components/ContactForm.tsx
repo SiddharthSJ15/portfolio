@@ -29,19 +29,21 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <Field
-        label={contact.form.name}
-        name="name"
-        maxLength={contactLimits.name}
-        autoComplete="name"
-      />
-      <Field
-        label={contact.form.email}
-        name="email"
-        maxLength={contactLimits.email}
-        type="email"
-        autoComplete="email"
-      />
+      <div className="grid gap-4 md:grid-cols-2">
+        <Field
+          label={contact.form.name}
+          name="name"
+          maxLength={contactLimits.name}
+          autoComplete="name"
+        />
+        <Field
+          label={contact.form.email}
+          name="email"
+          maxLength={contactLimits.email}
+          type="email"
+          autoComplete="email"
+        />
+      </div>
       <Field
         label={contact.form.message}
         name="message"
@@ -56,18 +58,20 @@ export default function ContactForm() {
         aria-hidden="true"
         className="hidden"
       />
-      <Button
-        variant="accent"
-        type="submit"
-        disabled={status === "sending"}
-        className="self-start"
-      >
-        {status === "sending" ? contact.form.sending : contact.form.submit}
-      </Button>
-      <p role="status">
-        {status === "success" && contact.form.success}
-        {status === "error" && contact.form.error}
-      </p>
+      <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <Button
+          variant="accent"
+          type="submit"
+          disabled={status === "sending"}
+          className="disabled:opacity-60"
+        >
+          {status === "sending" ? contact.form.sending : contact.form.submit}
+        </Button>
+        <p role="status">
+          {status === "success" && contact.form.success}
+          {status === "error" && contact.form.error}
+        </p>
+      </div>
     </form>
   );
 }

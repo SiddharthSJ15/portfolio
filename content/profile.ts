@@ -3,23 +3,24 @@ type Link = { label: string; href: string; sections: ("hero" | "contact")[] };
 type Profile = {
   name: string;
   title: string;
-  summary: string;
   description: string;
   location: string;
   email: string;
   links: Link[];
+  photoPath: string;
+  photoAlt: string;
   resumePath: string;
   resumeLabel: string;
 };
 
+type Fact = { label: string; value: string };
+
 export const profile: Profile = {
   name: "J Siddharth",
   title: "Software Engineer",
-  summary:
-    "Software Engineer with 1.5 years of experience shipping cross-platform apps with Flutter. Currently building an AI product across mobile and desktop, owning features from the interface to the backend. Experienced in Supabase and API integration.",
   description:
-    "Software Engineer in Kochi building cross-platform apps with Flutter and Supabase.",
-  location: "Kochi, Kerala, India",
+    "Software Engineer in Kerala building cross-platform apps with Flutter and Supabase.",
+  location: "Kottayam, Kerala, India",
   email: "jsiddharth.dev@gmail.com",
   links: [
     {
@@ -29,7 +30,7 @@ export const profile: Profile = {
     },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/j-siddharth-b1a4b8238",
+      href: "https://www.linkedin.com/in/siddharthsj15",
       sections: ["hero", "contact"],
     },
     {
@@ -38,6 +39,18 @@ export const profile: Profile = {
       sections: ["contact"],
     },
   ],
+  photoPath: "/siddharth-portrait.webp",
+  photoAlt: "Portrait of J Siddharth",
   resumePath: "/Siddharth-Resume.pdf",
   resumeLabel: "Download resume",
 };
+
+export const intro =
+  "I work on AI agents and the apps around them at Intbox AI. Over the past two years I’ve worked on a mix of mobile, web and backend, and I’m open to new roles.";
+
+export const facts: Fact[] = [
+  { label: "Experience", value: "2 years" },
+  { label: "Main stack", value: "Flutter, Dart, Supabase" },
+  { label: "AI", value: "Agents, harness, MCP, evaluation" },
+  { label: "Location", value: profile.location },
+];

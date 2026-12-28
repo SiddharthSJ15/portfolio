@@ -1,6 +1,6 @@
 # J Siddharth: Portfolio
 
-My personal portfolio. A single page with Experience, Skills and Contact sections, light and dark themes, and a downloadable resume.
+My personal portfolio. A single page with my experience, projects, skills and a contact form, light and dark themes, and a downloadable resume.
 
 ## Stack
 
