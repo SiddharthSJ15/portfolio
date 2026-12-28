@@ -1,6 +1,6 @@
 # Design
 
-Last updated: 2026-12-27
+Last updated: 2026-12-28
 
 What each design token is for. The values live only in `app/tokens.css`. Do not copy values into this file.
 
@@ -29,7 +29,7 @@ The site follows Apple's product pages: a full-screen opening, then wide bands t
 ## Rules
 
 - Bands alternate: a `raised` `Section` never follows another. Tiles sit on `page` bands.
-- `accent` is only for buttons and `link` only for links. Project pictures are the only other color.
+- `accent` is only for buttons and `link` only for links. The hero photo, in soft color, and the project pictures are the only other color.
 - Separate things with color and space. No shadows.
 - Only the hero name and title, and section titles, are large. Titles inside a section are `text-2xl`, the hero intro is `text-lg` or `text-xl`, reading text is `text-base`, and labels are `text-sm` or `text-base`.
 - Weights are regular, medium and semibold.

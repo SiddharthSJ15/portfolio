@@ -7,6 +7,8 @@ type Profile = {
   location: string;
   email: string;
   links: Link[];
+  photoPath: string;
+  photoAlt: string;
   resumePath: string;
   resumeLabel: string;
 };
@@ -37,6 +39,8 @@ export const profile: Profile = {
       sections: ["contact"],
     },
   ],
+  photoPath: "/siddharth-portrait.webp",
+  photoAlt: "Portrait of J Siddharth",
   resumePath: "/Siddharth-Resume.pdf",
   resumeLabel: "Download resume",
 };

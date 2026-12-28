@@ -1,6 +1,6 @@
 # Portfolio: PROJECT.md
 
-Last updated: 2026-12-27
+Last updated: 2026-12-28
 
 What we are building and where it stands. General coding rules live in AGENTS.md. This file is about this site only. Update it when a decision changes.
 
@@ -23,7 +23,7 @@ A single-page personal portfolio. A floating header jumps to each section. It wo
 - Projects: each main project is a tile with a drawn picture (`public/projects/`), a short description, what it was built with and links to its GitHub repo. Only the strongest projects are shown, strongest first: no learning exercises. One link leads to the rest on GitHub.
 - The site is dark by default. The header toggle switches to a light theme. The choice is kept in `localStorage` (`theme`) and set as `data-theme` on `<html>` by an inline script before first paint. `tokens.css` holds both values of each token (`light-dark()`), so components use tokens only.
 - Header: a floating bar with the name on the left. Links to Experience, Projects, Skills and Contact, then the theme toggle and a resume button. Links and the resume button show from `md` up, and the link of the section on screen is lit. Below `md` the links collapse into a simple dropdown menu, with the theme toggle just before the menu button. No library.
-- Hero: the name with the job title under it in the same size, plain color and muted, then two plain sentences (current work, then range and being open to roles), with no tech names, projects or highlighted words, the resume button, GitHub and LinkedIn links, and a row of facts. All of it fits on one laptop screen. No slogan, no phone mock-up and no employer product.
+- Hero: the name with the job title under it in the same size, plain color and muted, then two plain sentences (current work, then range and being open to roles), with no tech names, projects or highlighted words, the resume button, GitHub and LinkedIn links, and a row of facts. The photo is a head-and-shoulders portrait in a rounded tile, on the right at every size: beside the name on phones, beside the whole text from `md` up. It appears only here. All of it fits on one laptop screen. No slogan, no phone mock-up and no employer product.
 - Skills: labelled rows, one per group.
 - Footer: one quiet line with the name, what the site is built with and a link back to the top.
 - Section ids: `hero`, `experience`, `projects`, `skills`, `contact`.
@@ -73,6 +73,7 @@ content/
   contact.ts        contact note, form labels, status messages and field length limits
 public/
   projects/         one picture per main project (SVG, 800x500)
+  siddharth-portrait.webp  hero photo in soft color on a dark grey background (680x850)
   Siddharth-Resume.pdf
   favicon.ico       fallback for direct /favicon.ico requests; kept out of app/ so icon.svg is the only advertised tab icon (rebuild from the apple-icon PNG if the logo changes)
 ```
@@ -91,6 +92,8 @@ type Profile = {
   location: string;
   email: string;
   links: Link[];
+  photoPath: string;
+  photoAlt: string;
   resumePath: string;
   resumeLabel: string;
 };
